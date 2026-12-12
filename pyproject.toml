@@ -1,7 +1,7 @@
 [project]
 name = "urlib"
-version = "0.1.1"
-description = "Add your description here"
+version = "0.1.2"
+description = "Reusable Databricks helpers: YAML table configs, silver transformations and SCD type 2 merges"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -14,3 +14,19 @@ requires = ["setuptools"]
 
 [tool.setuptools.packages.find]
 where = ["utils"]
+
+# Run with: uv run --isolated --only-group test pytest
+# Keep it isolated: pyspark and databricks-connect must not share an environment.
+[dependency-groups]
+test = [
+    # Delta 4.1.0 is built for Spark 4.1.0 and breaks on 4.1.2+, so bump these two together.
+    "delta-spark==4.1.0",
+    "pyspark==4.1.0",
+    "pytest>=9",
+    "pyyaml>=6.0.3",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["utils"]
+addopts = "-ra --strict-markers"
