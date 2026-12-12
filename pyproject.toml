@@ -19,8 +19,9 @@ where = ["utils"]
 # Keep it isolated: pyspark and databricks-connect must not share an environment.
 [dependency-groups]
 test = [
-    "delta-spark>=4.1,<4.2",
-    "pyspark>=4.1,<4.2",
+    # Delta 4.1.0 is built for Spark 4.1.0 and breaks on 4.1.2+, so bump these two together.
+    "delta-spark==4.1.0",
+    "pyspark==4.1.0",
     "pytest>=9",
     "pyyaml>=6.0.3",
 ]
