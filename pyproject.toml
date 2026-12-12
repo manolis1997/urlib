@@ -1,11 +1,12 @@
 [project]
 name = "urlib"
-version = "0.1.2"
+version = "0.1.3"
 description = "Reusable Databricks helpers: YAML table configs, silver transformations and SCD type 2 merges"
 readme = "README.md"
 requires-python = ">=3.12"
+# databricks-connect is left out on purpose: Databricks compute already has it, and each
+# project that runs urlib locally must pin the version that matches its own cluster.
 dependencies = [
-    "databricks-connect>=18.1.2",
     "pyyaml>=6.0.3",
 ]
 
@@ -18,6 +19,7 @@ where = ["utils"]
 # Run with: uv run --isolated --only-group test pytest
 # Keep it isolated: pyspark and databricks-connect must not share an environment.
 [dependency-groups]
+dev = ["databricks-connect>=18.1.2"]
 test = [
     # Delta 4.1.0 is built for Spark 4.1.0 and breaks on 4.1.2+, so bump these two together.
     "delta-spark==4.1.0",
